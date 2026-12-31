@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ssitdeveloper/zorqelio",
+  "title": "Zorqelio — Data Reliability for AI Agents",
+  "description": "Hosted remote MCP service for business data validation, freshness assessment, quality policies, and guarded workflow decisions.",
+  "version": "1.0.0",
+  "websiteUrl": "https://zorqelio.xyz/agents/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://zorqelio.xyz/mcp"
+    }
+  ]
+}
