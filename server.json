@@ -3,7 +3,7 @@
   "name": "io.github.ssitdeveloper/zorqelio",
   "title": "Zorqelio — Data Reliability for AI Agents",
   "description": "Remote MCP for data validation, freshness checks, quality policies, and guarded workflow decisions.",
-  "version": "1.0.0",
+  "version": "1.3.1",
   "websiteUrl": "https://zorqelio.xyz/agents/",
   "remotes": [
     {
