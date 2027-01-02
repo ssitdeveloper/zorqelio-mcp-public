@@ -12,14 +12,14 @@ The workflow at [publish-mcp.yml](../.github/workflows/publish-mcp.yml) is manua
 4. First run with `publish_now=false` to validate the manifest only.
 5. If the live endpoint is publicly reachable and the manifest is correct, run it again with `publish_now=true` to authenticate through GitHub OIDC and publish.
 
-The workflow requests the short-lived GitHub Actions OIDC identity token only in the publishing job. It does not use a stored personal access token or repository secret. The publisher binary is pinned to v1.8.1 and verified with its Sigstore bundle before execution.
+The workflow requests a short-lived GitHub Actions OIDC identity token only in the publishing job. It does not use a stored personal access token or repository secret. The publisher binary is pinned to v1.8.65 and verified with its Sigstore bundle before execution. Publication uses `--skip-existing`: an identical already-published version is treated as a safe no-op; a version collision with different metadata still fails and requires a new unique version.
 
 ## Listing identity
 
 - Registry name: `io.github.ssitdeveloper/zorqelio`
 - Remote endpoint: `https://zorqelio.xyz/mcp`
 - Transport: Streamable HTTP
-- Metadata version: `1.0.0`
+- Metadata version: `1.3.1`
 
 The registry name uses the GitHub personal namespace for the account that owns this repository. The registry verifies namespace ownership at publish time. The public repository is a documentation/discovery companion; it does not prove control of the remote endpoint. Confirm the endpoint and product version before publishing.
 
