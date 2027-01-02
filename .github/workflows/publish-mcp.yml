@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@6f9f17788090df1f26e669e9d70d6ae9567deba6 # v4.1.2
+        uses: sigstore/cosign-installer@v4.1.2
 
       - name: Download and verify MCP Publisher
         env:
