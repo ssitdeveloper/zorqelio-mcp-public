@@ -27,7 +27,7 @@ jobs:
 
       - name: Download and verify MCP Publisher
         env:
-          MCP_PUBLISHER_VERSION: v1.8.1
+          MCP_PUBLISHER_VERSION: v1.8.65
         run: |
           set -euo pipefail
           os="$(uname -s | tr '[:upper:]' '[:lower:]')"
@@ -52,5 +52,9 @@ jobs:
       - name: Authenticate and publish
         if: ${{ inputs.publish_now }}
         run: |
+          set -euo pipefail
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish server.json
+          # A rerun with identical published metadata is a safe no-op.
+          # If the version exists with different metadata, publication still fails;
+          # create a new unique version rather than overwriting registry history.
+          ./mcp-publisher publish --skip-existing server.json
